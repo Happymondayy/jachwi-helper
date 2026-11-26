@@ -1,5 +1,10 @@
 from fastapi import FastAPI
 
+import models
+from database import Base, engine
+
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(title="jachwi-helper API")
 
 
